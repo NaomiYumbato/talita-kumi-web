@@ -1,0 +1,91 @@
+@if (isOpen) {
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);" (click)="closeModal()">
+        <div class="modal-dialog modal-lg modal-dialog-centered" (click)="$event.stopPropagation()">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <form [formGroup]="reservaForm" (ngSubmit)="onSubmit()" novalidate>
+                    <div class="modal-header border-bottom py-3 px-4" style="background-color: var(--admin-bg);">
+                        <h5 class="modal-title fw-bold fs-6 text-dark">
+                            <i class="bi bi-calendar-plus text-primary me-2"></i> Agendar Cita Manual (Cliente Presencial / WhatsApp)
+                        </h5>
+                        <button type="button" class="btn-close" (click)="closeModal()" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        @if (errorMessage()) {
+                            <div class="alert alert-danger py-2 px-3 small d-flex align-items-center mb-3">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                <span>{{ errorMessage() }}</span>
+                            </div>
+                        }
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="crearClienteNombre" class="form-label small fw-bold text-secondary">Nombre de la Clienta *</label>
+                                <input type="text" formControlName="nombreCliente" id="crearClienteNombre" class="form-control" placeholder="Ej. Camila Torres" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="crearClienteTelefono" class="form-label small fw-bold text-secondary">Teléfono / WhatsApp *</label>
+                                <input type="tel" formControlName="telefono" id="crearClienteTelefono" class="form-control" placeholder="Ej. 901 123 123" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="crearServicioSelect" class="form-label small fw-bold text-secondary">Servicio *</label>
+                                <select formControlName="servicio" id="crearServicioSelect" class="form-select" (change)="onServicioChange(reservaForm.get('servicio')?.value)">
+                                    @for (s of serviciosDisponibles; track s.nombre) {
+                                        <option [value]="s.nombre">{{ s.nombre }} (S/. {{ s.precio }}.00)</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="crearPrecio" class="form-label small fw-bold text-secondary">Precio Estimado (S/.) *</label>
+                                <input type="number" step="0.50" min="0" formControlName="total" id="crearPrecio" class="form-control" required />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold text-secondary">Monto Abonado</label>
+                                <input type="text" class="form-control bg-light" value="S/. 20.00 (Garantía)" readonly />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="crearFecha" class="form-label small fw-bold text-secondary">Fecha de Cita *</label>
+                                <input type="date" formControlName="fecha" id="crearFecha" class="form-control" required />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="crearHorario" class="form-label small fw-bold text-secondary">Turno / Horario *</label>
+                                <select formControlName="franjaHoraria" id="crearHorario" class="form-select" required>
+                                    <option value="10:00">Mañana (10:00 - 13:00)</option>
+                                    <option value="14:00">Tarde 1 (13:00 - 16:30)</option>
+                                    <option value="17:00">Tarde 2 (16:30 - 19:30)</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold text-secondary">Estado Inicial</label>
+                                <select class="form-select" disabled>
+                                    <option selected>🟡 Pendiente de Abono</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="crearNotas" class="form-label small fw-bold text-secondary">Notas / Observaciones</label>
+                                <textarea formControlName="notas" id="crearNotas" rows="2" class="form-control" placeholder="Ej. Pagó por Yape. Quiere diseño almendrado."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top py-3 px-4 bg-light d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-outline-secondary" (click)="closeModal()" [disabled]="isLoading()">Cancelar</button>
+                        <button type="submit" class="btn btn-koi" [disabled]="isLoading()">
+                            @if (isLoading()) {
+                                <span class="spinner-border spinner-border-sm me-1"></span> Guardando...
+                            } @else {
+                                <i class="bi bi-calendar-check me-1"></i> Agendar Cita
+                            }
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}

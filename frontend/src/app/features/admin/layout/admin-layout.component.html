@@ -1,0 +1,61 @@
+<div class="admin-wrapper min-vh-100 d-flex flex-column" style="background-color: var(--admin-bg);">
+    <!-- NAVBAR CLARA -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg admin-navbar">
+            <div class="container-fluid px-3 px-lg-4">
+                <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/admin">
+                    <div class="admin-brand-icon">TK</div>
+                    <div>
+                        <div class="admin-brand-title">TALITA KUMI</div>
+                        <div class="admin-brand-badge"><i class="bi bi-shield-check me-1"></i>Portal Administrador</div>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler" type="button" (click)="toggleNavbar()" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" [class.show]="isNavbarOpen()" id="adminNavbarContent">
+                    <div class="ms-auto d-flex flex-wrap align-items-center gap-2 mt-2 mt-lg-0">
+                        <span class="user-greeting">
+                            <i class="bi bi-person-circle text-primary"></i>
+                            <span>Hola, <strong id="adminNavbarNombre">{{ authService.currentUser()?.nombreCompleto || 'Administradora' }}</strong></span>
+                        </span>
+
+                        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="isPerfilOpen.set(true)" title="Editar mis datos y contraseña">
+                            <i class="bi bi-person-gear me-1"></i>Mi Perfil
+                        </button>
+
+                        <a href="/" target="_blank" class="btn btn-outline-secondary btn-sm" title="Abrir sitio web de clientas en nueva pestaña">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>Ver Sitio Web
+                        </a>
+
+                        <button type="button" class="btn btn-koi btn-sm" (click)="isCrearReservaOpen.set(true)">
+                            <i class="bi bi-plus-circle me-1"></i> Agendar Cita Manual
+                        </button>
+
+                        <button type="button" class="btn btn-outline-danger btn-sm" (click)="logout()" title="Cerrar Sesión">
+                            <i class="bi bi-box-arrow-right me-1"></i>Salir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main role="main" class="flex-grow-1 py-4">
+        <router-outlet></router-outlet>
+    </main>
+
+    <!-- FOOTER CLARO -->
+    <footer class="admin-footer text-center">
+        <div class="container-fluid px-4">
+            <span>&copy; {{ currentYear }} <strong>Talita Kumi Estudio de Belleza</strong> — Panel de Control Administrativo</span>
+        </div>
+    </footer>
+
+    <!-- Modales Globales -->
+    <app-modal-perfil [isOpen]="isPerfilOpen()" (close)="isPerfilOpen.set(false)"></app-modal-perfil>
+    <app-modal-crear-reserva [isOpen]="isCrearReservaOpen()" (close)="isCrearReservaOpen.set(false)" (reservaCreada)="onReservaCreada()"></app-modal-crear-reserva>
+</div>

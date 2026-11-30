@@ -1,0 +1,577 @@
+<app-navbar></app-navbar>
+
+<!-- 1. HERO SECTION -->
+<section class="hero-section" id="inicio">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 order-2 order-lg-1">
+                <span class="section-tag">
+                    <i class="bi bi-stars me-1"></i> Estudio de Belleza Exclusivo
+                </span>
+                <h1 class="hero-title">
+                    Uñas, cejas y pestañas hechas a tu medida
+                </h1>
+                <p class="hero-subtitle">
+                    Tarapoto, Perú &#127477;&#127466;
+                    <br />
+                    Cuidado profesional, arte y detalle para realzar tu belleza natural.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="#reserva" class="btn btn-brand-primary btn-lg">
+                        <i class="bi bi-calendar2-check me-2"></i>Reservar cita
+                    </a>
+                    <a href="#servicios" class="btn btn-outline-brand btn-lg">
+                        Ver servicios
+                    </a>
+                </div>
+            </div>
+
+            <!-- FOTO GRANDE: Manos con manicura -->
+            <div class="col-lg-6 order-1 order-lg-2">
+                <div class="hero-img-wrapper text-center">
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1000&q=80" 
+                         alt="Manos con manicura profesional y diseño exclusivo" 
+                         class="hero-img img-fluid" />
+                    
+                    <div class="hero-floating-badge">
+                        <div class="hero-badge-icon">
+                            <i class="bi bi-gem"></i>
+                        </div>
+                        <div class="text-start">
+                            <div class="fw-bold" style="font-size: 0.9rem;">Técnica Rusa & Soft Gel</div>
+                            <small class="text-muted" style="font-size: 0.75rem;">Durabilidad de más de 21 días</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. SERVICIOS (4 tarjetas con foto, precio y tipos) -->
+<section class="section-padding" id="servicios">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-tag">Nuestras Especialidades</span>
+            <h2 class="section-title">Servicios que transforman tu día</h2>
+            <p class="section-subtitle">
+                Técnicas avanzadas y productos de primera línea para garantizar resultados duraderos e impecables.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Tarjeta 1: Manicura -->
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" 
+                             alt="Manicura Rusa y Semipermanente" class="service-img" />
+                    </div>
+                    <div class="service-body">
+                        <h3 class="service-title">Manicura</h3>
+                        <ul class="service-list">
+                            <li><i class="bi bi-check2-circle"></i> Manicura Rusa combinada</li>
+                            <li><i class="bi bi-check2-circle"></i> Esmaltado Semipermanente</li>
+                            <li><i class="bi bi-check2-circle"></i> Kapping Gel / Acrigel</li>
+                            <li><i class="bi bi-check2-circle"></i> Soft Gel Tips anatómicos</li>
+                        </ul>
+                        <a href="#reserva" class="btn btn-outline-brand w-100" (click)="preselectService('Manicura Semipermanente')">
+                            Reservar Manicura
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2: Pedicura -->
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=800&q=80" 
+                             alt="Pedicura Spa y Belleza de Pies" class="service-img" />
+                    </div>
+                    <div class="service-body">
+                        <h3 class="service-title">Pedicura</h3>
+                        <ul class="service-list">
+                            <li><i class="bi bi-check2-circle"></i> Pedicura Rusa profunda</li>
+                            <li><i class="bi bi-check2-circle"></i> Spa de pies exfoliante</li>
+                            <li><i class="bi bi-check2-circle"></i> Esmaltado Semipermanente</li>
+                            <li><i class="bi bi-check2-circle"></i> Masaje relajante e hidratación</li>
+                        </ul>
+                        <a href="#reserva" class="btn btn-outline-brand w-100" (click)="preselectService('Pedicura Spa')">
+                            Reservar Pedicura
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Diseño -->
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80" 
+                             alt="Diseño Nail Art y Esculpidas" class="service-img" />
+                    </div>
+                    <div class="service-body">
+                        <h3 class="service-title">Diseño & Nail Art</h3>
+                        <ul class="service-list">
+                            <li><i class="bi bi-check2-circle"></i> Arte a mano alzada</li>
+                            <li><i class="bi bi-check2-circle"></i> Efecto Cat Eye & Cromados</li>
+                            <li><i class="bi bi-check2-circle"></i> French moderno y degradé</li>
+                            <li><i class="bi bi-check2-circle"></i> Cristales y aplicaciones de foil</li>
+                        </ul>
+                        <div class="d-flex flex-column gap-2">
+                            <button type="button" class="btn btn-brand-primary w-100" (click)="openChatbot()">
+                                <i class="bi bi-chat-heart me-1"></i> Cotizar con Bot
+                            </button>
+                            <a href="#reserva" class="btn btn-outline-brand w-100" (click)="preselectService('Soft Gel Tips')">
+                                Reservar Directo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4: Cejas & Pestañas -->
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://6ad017b9a148e8339071474e.imgix.net/eyelashes-and-eyebrows.png" 
+                             alt="Lifting de Pestañas y Laminado de Cejas" class="service-img" />
+                    </div>
+                    <div class="service-body">
+                        <h3 class="service-title">Cejas y Pestañas</h3>
+                        <ul class="service-list">
+                            <li><i class="bi bi-check2-circle"></i> Lifting + Tinte de pestañas</li>
+                            <li><i class="bi bi-check2-circle"></i> Laminado & Nutrición de cejas</li>
+                            <li><i class="bi bi-check2-circle"></i> Perfilado con visagismo facial</li>
+                            <li><i class="bi bi-check2-circle"></i> Henna orgánica de alta definición</li>
+                        </ul>
+                        <a href="#reserva" class="btn btn-outline-brand w-100" (click)="preselectService('Lifting de Pestañas')">
+                            Reservar Mirada
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. POR QUÉ ELEGIRNOS (3 íconos + 1 línea) -->
+<section class="section-padding features-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-tag">Nuestro Compromiso</span>
+            <h2 class="section-title">Por qué elegirnos</h2>
+            <p class="section-subtitle">
+                Cuidamos de ti con los más altos estándares de calidad, seguridad y bienestar.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- 1. Higiene (Azul Olas) -->
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <div class="feature-icon-circle icon-water">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4 class="feature-title">Higiene Absoluta</h4>
+                    <p class="feature-desc">
+                        Esterilización en autoclave médica de grado clínico y sobres descartables para cada clienta.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. Materiales (Naranja Koi) -->
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <div class="feature-icon-circle icon-coral">
+                        <i class="bi bi-droplet-half"></i>
+                    </div>
+                    <h4 class="feature-title">Materiales Premium</h4>
+                    <p class="feature-desc">
+                        Geles hipoalergénicos certificados, pigmentos cruelty-free y productos que preservan tu uña natural.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. Atención (Dorado Koi) -->
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <div class="feature-icon-circle icon-gold">
+                        <i class="bi bi-heart"></i>
+                    </div>
+                    <h4 class="feature-title">Atención Personalizada</h4>
+                    <p class="feature-desc">
+                        Sin apuros: dedicamos el tiempo necesario para escucharte, asesorarte y lograr el diseño que sueñas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. GALERÍA: 6 fotos en cuadrícula -->
+<section class="section-padding" id="galeria">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-tag">Portafolio</span>
+            <h2 class="section-title">Galería de Trabajos</h2>
+            <p class="section-subtitle">
+                Una muestra de los diseños y acabados que creamos todos los días en el estudio.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Foto 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" 
+                         alt="Nail Art Minimalista" class="gallery-img" />
+                    <div class="gallery-overlay">
+                        <div class="gallery-tag">Esmaltado Ruso & Nude</div>
+                        <div class="gallery-category">Manicura Premium</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foto 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=800&q=80" 
+                         alt="Soft Gel Almendra" class="gallery-img" />
+                    <div class="gallery-overlay">
+                        <div class="gallery-tag">Soft Gel Tips Almendradas</div>
+                        <div class="gallery-category">Esculpidas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foto 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80" 
+                         alt="Lifting y Tinte de Pestañas" class="gallery-img" />
+                    <div class="gallery-overlay">
+                        <div class="gallery-tag">Lifting + Queratina</div>
+                        <div class="gallery-category">Pestañas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foto 4 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80" 
+                         alt="Nail Art Cat Eye" class="gallery-img" />
+                    <div class="gallery-overlay">
+                        <div class="gallery-tag">Efecto Ojo de Gato & Cristales</div>
+                        <div class="gallery-category">Nail Art</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foto 5 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" 
+                         alt="Perfilado y Laminado de Cejas" class="gallery-img" />
+                    <div class="gallery-overlay">
+                        <div class="gallery-tag">Laminado y Diseño con Henna</div>
+                        <div class="gallery-category">Cejas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foto 6 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80" 
+                         alt="Francesita Moderna" class="gallery-img" />
+                    <div class="gallery-overlay">
+                        <div class="gallery-tag">Kapping Gel + Micro French</div>
+                        <div class="gallery-category">Manicura Natural</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. DATOS DE CONTACTO + MAPA -->
+<section class="section-padding" id="contacto">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-tag">Ubicación y Atención</span>
+            <h2 class="section-title">Encuéntranos en Tarapoto</h2>
+            <p class="section-subtitle">
+                Estamos en una ubicación de fácil acceso, en un ambiente diseñado para desconectarte del estrés.
+            </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+            <!-- Datos de contacto -->
+            <div class="col-lg-5">
+                <div class="contact-info-card">
+                    <h3 class="font-heading fs-3 mb-4">Información del Estudio</h3>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold mb-1">Dirección</div>
+                            <div class="text-muted">Av. Santa Fe 3420<br />Tarapoto, Perú</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold mb-1">Horario de Atención</div>
+                            <div class="text-muted">
+                                <strong>Lunes a Sábados:</strong> 10:00 a 19:30 hs<br />
+                                <strong>Domingos:</strong> Cerrado
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="bi bi-whatsapp"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold mb-1">WhatsApp & Teléfono</div>
+                            <div class="text-muted">+51 921 319 293</div>
+                            <a href="https://wa.me/51921319293" target="_blank" class="small text-decoration-none fw-semibold" style="color: var(--brand-primary);">
+                                Enviar mensaje directo &rarr;
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item mb-0">
+                        <div class="contact-icon">
+                            <i class="bi bi-instagram"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold mb-1">Redes Sociales</div>
+                            <div class="text-muted">&#64;talitakumi_studio</div>
+                            <div class="d-flex gap-2 mt-2">
+                                <a href="https://www.instagram.com/talitakumi_studio" target="_blank" class="btn btn-sm btn-outline-secondary">Instagram</a>
+                                <a href="https://www.tiktok.com/@talitakumi_studio" target="_blank" class="btn btn-sm btn-outline-secondary">TikTok</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapa embebido -->
+            <div class="col-lg-7">
+                <div class="map-wrapper">
+                    <iframe 
+                        title="Ubicación Talita Kumi Estudio de Belleza"
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1252.5069132733495!2d-76.36590927748517!3d-6.50199795880631!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2spe!4v1792023636010!5m2!1ses-419!2spe" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. FORMULARIO DE RESERVA -->
+<section class="section-padding booking-section" id="reserva">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="booking-card">
+                    <div class="text-center mb-4">
+                        <span class="section-tag">Agenda tu Cita</span>
+                        <h2 class="section-title mb-2">Solicita tu Reserva</h2>
+                        <p class="text-muted">
+                            Completa los datos y te confirmaremos la disponibilidad a la brevedad por WhatsApp.
+                        </p>
+                    </div>
+
+                    <!-- Banner cuando la reserva proviene de una cotización del Asistente -->
+                    @if (cotizacionAplicada()) {
+                        <div id="cotizacionBanner" class="alert mb-4 p-3 rounded-3 shadow-sm border-0 position-relative" style="background-color: #EBF3F8; border-left: 4px solid var(--brand-primary) !important;">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3" (click)="quitarCotizacion()" aria-label="Quitar cotización"></button>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge" style="background-color: var(--brand-primary);">Presupuesto Asistente</span>
+                                <strong id="cotizacionTitulo" class="fs-6" style="color: var(--brand-dark);">{{ cotizacionAplicada()?.resumenServicio }}</strong>
+                            </div>
+                            <div class="row g-2 pt-1 border-top" style="border-color: rgba(67, 118, 148, 0.15) !important;">
+                                <div class="col-sm-6">
+                                    <span class="text-muted small d-block">Total Estimado:</span>
+                                    <span id="cotizacionPrecio" class="fw-bold fs-5" style="color: var(--brand-accent);">{{ cotizacionAplicada()?.precioFormateado }}</span>
+                                </div>
+                                <div class="col-sm-6">
+                                    <span class="text-muted small d-block">Duración aproximada:</span>
+                                    <span id="cotizacionDuracion" class="fw-semibold text-dark"><i class="bi bi-clock me-1"></i>{{ cotizacionAplicada()?.duracionFormateada }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (!bookingSuccess()) {
+                        <form id="bookingForm" (submit)="handleBookingSubmit($event)">
+                            <div class="row g-3">
+                                <!-- Nombre -->
+                                <div class="col-md-6">
+                                    <label for="clientName" class="form-label">Nombre y Apellido</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-person text-muted"></i></span>
+                                        <input type="text" class="form-control border-start-0" id="clientName" name="clientName" placeholder="Tu nombre y apellido" [(ngModel)]="clientName" required />
+                                    </div>
+                                </div>
+
+                                <!-- WhatsApp -->
+                                <div class="col-md-6">
+                                    <label for="clientPhone" class="form-label">WhatsApp (Celular)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-whatsapp text-muted"></i></span>
+                                        <input type="tel" class="form-control border-start-0" id="clientPhone" name="clientPhone" placeholder="Ej: 901 123 123" [(ngModel)]="clientPhone" required />
+                                    </div>
+                                </div>
+
+                                <!-- Servicio (lista desplegable con precios en Soles) -->
+                                <div class="col-12">
+                                    <label for="serviceSelect" class="form-label">Servicio deseado</label>
+                                    <select class="form-select" id="serviceSelect" name="serviceSelect" [(ngModel)]="serviceSelect" required>
+                                        <option value="" disabled selected>Selecciona un servicio...</option>
+                                        <optgroup label="💅 Uñas & Manicura">
+                                            <option value="Manicura Semipermanente">Manicura Semipermanente / Rusa (Desde S/. 45.00 · 1h)</option>
+                                            <option value="Kapping Gel">Kapping Gel / Refuerzo (Desde S/. 65.00 · 1h 15m)</option>
+                                            <option value="Soft Gel Tips">Soft Gel Tips / Extensiones (Desde S/. 90.00 · 1h 30m)</option>
+                                            <option value="Uñas Esculpidas">Uñas Esculpidas en Acrílico (Desde S/. 120.00 · 2h)</option>
+                                        </optgroup>
+                                        <optgroup label="🦶 Pedicura">
+                                            <option value="Pedicura Spa">Pedicura Spa & Rusa (S/. 45.00 · 45m)</option>
+                                            <option value="Pedicura Completa con Semipermanente">Pedicura Spa + Semipermanente (S/. 65.00 · 1h)</option>
+                                        </optgroup>
+                                        <optgroup label="👁️ Mirada & Cejas">
+                                            <option value="Lifting de Pestañas">Lifting + Tinte de Pestañas (S/. 70.00 · 1h)</option>
+                                            <option value="Laminado de Cejas">Laminado & Perfilado de Cejas (S/. 55.00 · 45m)</option>
+                                            <option value="Combo Lifting + Laminado">Combo Mirada Completa (S/. 110.00 · 1h 30m)</option>
+                                        </optgroup>
+                                        <optgroup label="✨ Otros Servicios">
+                                            <option value="Depilación Facial con Cera">Depilación Facial con Cera (S/. 25.00 · 20m)</option>
+                                            <option value="Retiro de Esmalte o Uñas">Retiro de Sistema Anterior (S/. 20.00 · 30m)</option>
+                                        </optgroup>
+                                    </select>
+                                    <div id="nailHelperAlert" class="mt-2 p-2 rounded small" style="background-color: #FFF6ED; border: 1px solid #FCD3B6; color: #8A3B22;">
+                                        <i class="bi bi-lightbulb-fill text-warning me-1"></i>
+                                        <strong>¿Deseas personalizar largo o nail art?</strong>
+                                        <a href="javascript:void(0)" (click)="openChatbot()" class="ms-1 fw-bold text-decoration-underline" style="color: var(--brand-accent);">
+                                            Cotiza tu diseño exacto en 30s con el Asistente &rarr;
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Fecha y Hora -->
+                                <div class="col-md-6">
+                                    <label for="bookingDate" class="form-label">Fecha deseada</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-calendar-event text-muted"></i></span>
+                                        <input type="date" class="form-control border-start-0" id="bookingDate" name="bookingDate" [(ngModel)]="bookingDate" required />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="bookingTime" class="form-label">Franja horaria preferida</label>
+                                    <select class="form-select" id="bookingTime" name="bookingTime" [(ngModel)]="bookingTime" required>
+                                        <option value="" disabled selected>Selecciona una franja horaria...</option>
+                                        <option value="Mañana (10:00 a 13:00)">Mañana (10:00 a 13:00)</option>
+                                        <option value="Tarde 1 (13:00 a 16:30)">Tarde 1 - Temprano (13:00 a 16:30)</option>
+                                        <option value="Tarde 2 (16:30 a 19:30)">Tarde 2 - Tarde (16:30 a 19:30)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Mensaje (opcional) -->
+                                <div class="col-12">
+                                    <label for="clientMessage" class="form-label">Mensaje adicional (opcional)</label>
+                                    <textarea class="form-control" id="clientMessage" name="clientMessage" rows="3" [(ngModel)]="clientMessage"
+                                              placeholder="¿Tienes retiro de trabajo anterior? ¿Alguna idea especial de diseño?"></textarea>
+                                </div>
+
+                                <!-- Botón Enviar solicitud -->
+                                <div class="col-12 text-center pt-3">
+                                    <button type="submit" class="btn btn-brand-primary btn-lg w-100 py-3 shadow" [disabled]="isSubmitting()">
+                                        @if (isSubmitting()) {
+                                            <span class="spinner-border spinner-border-sm me-2"></span> Registrando...
+                                        } @else {
+                                            <i class="bi bi-send me-2"></i>Enviar solicitud de reserva
+                                        }
+                                    </button>
+                                    <p class="text-muted small mt-2 mb-0" style="font-size: 0.85rem;">
+                                        <i class="bi bi-info-circle me-1"></i><strong>Nota:</strong> Para cerrar y asegurar tu reserva en agenda se deberá abonar <strong>S/. 20.00</strong> (descontables del total).
+                                    </p>
+                                </div>
+                            </div>
+                        </form>
+                    }
+
+                    <!-- Mensaje de confirmación en pantalla -->
+                    @if (bookingSuccess()) {
+                        <div id="bookingSuccess" class="alert mt-4 text-center rounded-4 p-4 p-md-5 shadow-sm border-0" style="background-color: #F0FDF4; border: 1px solid #BBF7D0 !important;">
+                            <div class="mb-3">
+                                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 70px; height: 70px; background-color: #DCFCE7; color: #16A34A;">
+                                    <i class="bi bi-check2-circle fs-1"></i>
+                                </span>
+                            </div>
+                            <h3 class="font-heading fs-2 mb-2" style="color: #14532D;">¡Solicitud registrada con éxito!</h3>
+                            <p class="text-muted mb-4 fs-6">
+                                Tus datos han sido guardados en nuestro sistema.
+                                <br class="d-none d-sm-inline" />
+                                <strong>Paso final:</strong> Para asegurar tu horario en la agenda y finalizar el proceso, haz clic en el siguiente botón para enviar la confirmación por WhatsApp:
+                            </p>
+
+                            <!-- Resumen de la reserva -->
+                            <div class="card border-0 mb-4 p-3 text-start mx-auto" style="max-width: 480px; background-color: #FFFFFF; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border-radius: 12px;">
+                                <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                                    <span class="text-muted small">Servicio:</span>
+                                    <strong class="text-dark small text-end">{{ reservaCreada()?.servicio }}</strong>
+                                </div>
+                                <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                                    <span class="text-muted small">Fecha y Turno:</span>
+                                    <span class="text-dark small text-end">{{ reservaCreada()?.fecha }} • {{ reservaCreada()?.franjaHoraria }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                                    <span class="text-muted small">Total Estimado:</span>
+                                    <strong class="small text-end" style="color: var(--brand-accent);">S/. {{ reservaCreada()?.total?.toFixed(2) }}</strong>
+                                </div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <small class="text-muted d-block" style="font-size: 0.8rem;">
+                                        <i class="bi bi-info-circle me-1 text-primary"></i><strong>Nota:</strong> Para cerrar tu reserva se deberá pagar un abono de S/. 20.00 (a descontar del total).
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Botón para finalizar -->
+                            <div class="d-flex flex-column align-items-center gap-2">
+                                <a [href]="getWhatsAppLink()" target="_blank" class="btn btn-success btn-lg rounded-pill px-4 py-3 shadow-sm fw-bold d-inline-flex align-items-center">
+                                    <i class="bi bi-whatsapp me-2 fs-5"></i> Finalizar y Confirmar por WhatsApp
+                                </a>
+                                <small class="text-muted mt-2">
+                                    <i class="bi bi-info-circle me-1"></i> Se abrirá WhatsApp con el mensaje listo para enviar con un solo toque.
+                                </small>
+                                <button type="button" class="btn btn-link text-decoration-none text-muted small mt-3" (click)="reiniciarFormularioReserva()">
+                                    &larr; Solicitar otra reserva
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<app-footer></app-footer>
+
+<!-- Asistente Virtual Flotante -->
+<app-cotizador-bot (aplicarCotizacion)="onCotizacionRecibida($event)"></app-cotizador-bot>

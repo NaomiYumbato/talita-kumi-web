@@ -1,0 +1,140 @@
+<div class="container-fluid px-3 px-lg-4">
+    <!-- CABECERA DE AGENDA Y SELECTOR DE SEMANA -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white">
+        <div class="card-body p-3 p-md-4">
+            <div class="row align-items-center g-3">
+                <div class="col-xl-6 col-lg-5">
+                    <span class="text-muted small text-uppercase fw-semibold d-block mb-1">
+                        <i class="bi bi-calendar-week me-1 text-primary"></i> Agenda Semanal
+                    </span>
+                    <h2 class="h4 mb-0 fw-bold text-dark font-garamond">
+                        {{ semana()?.semanaFormateada || 'Cargando agenda...' }}
+                    </h2>
+                </div>
+
+                <div class="col-xl-6 col-lg-7 d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
+                    <div class="btn-group shadow-sm">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cambiarSemana(-7)" title="Semana anterior">
+                            <i class="bi bi-chevron-left"></i> Anterior
+                        </button>
+                        <button type="button" class="btn btn-outline-primary btn-sm fw-semibold" (click)="irAHoy()" title="Volver a la semana actual">
+                            Hoy
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cambiarSemana(7)" title="Semana siguiente">
+                            Siguiente <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 ms-xl-2">
+                        <span class="badge bg-light text-dark border px-2 py-2">
+                            Total: <strong>{{ semana()?.totalConfirmadas! + semana()?.totalPendientes! || 0 }}</strong>
+                        </span>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-2">
+                            🟢 Confirmadas: <strong>{{ semana()?.totalConfirmadas || 0 }}</strong>
+                        </span>
+                        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-2">
+                            🟡 Pendientes: <strong>{{ semana()?.totalPendientes || 0 }}</strong>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN SUPERIOR: GRID SEMANAL DE 6 COLUMNAS (LUN-SÁB) Y 3 TURNOS -->
+    <app-semana-calendario
+        [semana]="semana()"
+        [reservas]="reservas()"
+        (slotClick)="onSlotClick($event)"
+        (seleccionarReserva)="onSeleccionarReserva($event)"
+    ></app-semana-calendario>
+
+    <!-- SECCIÓN INFERIOR: TABLA OPERATIVA DE TODAS LAS RESERVAS -->
+    <app-reservas-tabla
+        [reservas]="reservas()"
+        (estadoCambiado)="onCambioEstado($event)"
+        (notasActualizadas)="onNotasActualizadas($event)"
+    ></app-reservas-tabla>
+
+    <!-- Modales -->
+    @if (citaSeleccionada(); as c) {
+        <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);" (click)="citaSeleccionada.set(null)">
+            <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
+                <div class="modal-content border-0 shadow-lg rounded-4">
+                    <div class="modal-header border-bottom py-3 px-4" style="background-color: var(--admin-bg);">
+                        <h5 class="modal-title fw-bold fs-6 text-dark">
+                            <i class="bi bi-calendar-event me-2 text-primary"></i> Detalle de Cita Agendada
+                        </h5>
+                        <button type="button" class="btn-close" (click)="citaSeleccionada.set(null)" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3 pb-3 border-bottom">
+                            <div>
+                                <h4 class="h5 fw-bold mb-1 text-dark">{{ c.nombreCliente }}</h4>
+                                <div class="text-muted small">{{ c.telefono }}</div>
+                            </div>
+                            <span class="badge px-3 py-2 fs-6 rounded-pill"
+                                  [ngClass]="{
+                                    'bg-success-subtle text-success border border-success-subtle': c.estado === 'Confirmada',
+                                    'bg-primary-subtle text-primary border border-primary-subtle': c.estado === 'Finalizada',
+                                    'bg-danger-subtle text-danger border border-danger-subtle': c.estado === 'Cancelada',
+                                    'bg-warning-subtle text-warning-emphasis border border-warning-subtle': c.estado === 'Pendiente'
+                                  }">
+                                {{ c.estado }}
+                            </span>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label class="text-muted small fw-semibold text-uppercase">Fecha</label>
+                                <div class="fw-bold text-dark">{{ c.fecha }}</div>
+                            </div>
+                            <div class="col-6">
+                                <label class="text-muted small fw-semibold text-uppercase">Turno</label>
+                                <div class="fw-bold text-dark">{{ c.turno || c.franjaHoraria }}</div>
+                            </div>
+                            <div class="col-6">
+                                <label class="text-muted small fw-semibold text-uppercase">Servicio</label>
+                                <div class="fw-bold text-dark">{{ c.servicio }}</div>
+                            </div>
+                            <div class="col-6">
+                                <label class="text-muted small fw-semibold text-uppercase">Montos</label>
+                                <div class="text-dark">
+                                    Estimado: <strong>S/. {{ c.total ? c.total.toFixed(2) : '0.00' }}</strong><br />
+                                    Abono: <strong class="text-success">S/. {{ c.deposito ? c.deposito.toFixed(2) : '0.00' }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="text-muted small fw-semibold text-uppercase">Notas y Observaciones</label>
+                            <div class="p-3 bg-light rounded-3 text-secondary small border">
+                                {{ c.notas || 'Sin observaciones registradas.' }}
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <a [href]="getWhatsAppLink(c)" target="_blank" class="btn btn-success d-flex align-items-center justify-content-center gap-2 py-2">
+                                <i class="bi bi-whatsapp fs-5"></i> Contactar por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top py-2 px-4 bg-light">
+                        <button type="button" class="btn btn-secondary btn-sm" (click)="citaSeleccionada.set(null)">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    <app-modal-crear-reserva
+        [isOpen]="isModalCrearOpen()"
+        (close)="isModalCrearOpen.set(false)"
+        (reservaCreada)="cargarDatos()"
+    ></app-modal-crear-reserva>
+
+    <app-modal-perfil
+        [isOpen]="isModalPerfilOpen()"
+        (close)="isModalPerfilOpen.set(false)"
+        (perfilActualizado)="cargarDatos()"
+    ></app-modal-perfil>
+</div>

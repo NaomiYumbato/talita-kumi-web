@@ -1,0 +1,36 @@
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light main-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" routerLink="/" (click)="closeMenu()">
+                <img src="images/logo-header.jpeg" alt="Logo Talita Kumi" class="navbar-logo" />
+                <div class="brand-text ms-2 d-none d-sm-block">
+                    <span class="brand-name">TALITA KUMI</span>
+                    <span class="brand-sub">ESTUDIO DE BELLEZA</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" (click)="toggleMenu()" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" [class.show]="isMenuOpen()" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#servicios" (click)="closeMenu()">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#galeria" (click)="closeMenu()">Galería</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto" (click)="closeMenu()">Contacto</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="#reserva" class="btn btn-brand-primary btn-nav-reserve" (click)="closeMenu()">
+                        <i class="bi bi-calendar2-heart me-1"></i> Reservar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

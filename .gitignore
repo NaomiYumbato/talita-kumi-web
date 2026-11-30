@@ -32,3 +32,9 @@ Thumbs.db
 .vs/
 *.user
 *.suo
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+

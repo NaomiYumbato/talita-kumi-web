@@ -1,0 +1,105 @@
+<div class="card border-0 shadow-sm rounded-4 mb-5 bg-white">
+  <div class="card-header bg-white border-bottom border-light-subtle py-3 px-4 d-flex align-items-center justify-content-between">
+    <h5 class="mb-0 fw-bold fs-6 text-dark d-flex align-items-center gap-2">
+      <i class="bi bi-grid-3x3-gap text-danger"></i> Turnos de Atención (1 cliente por turno)
+    </h5>
+    <span class="text-muted small">Haz clic en una cita para ver los detalles y WhatsApp</span>
+  </div>
+  <div class="card-body p-2 p-md-3">
+    @if (semana) {
+      <div class="table-responsive">
+        <table class="table table-bordered mb-0 align-middle calendar-grid-table">
+          <thead class="table-light text-center">
+            <tr>
+              <th style="width: 130px;" class="fw-semibold text-muted small py-3">Turno / Horario</th>
+              @for (dia of semana.dias; track dia.fecha) {
+                <th class="py-2" [class.bg-warning-subtle]="isHoy(dia)" [class.border-warning]="isHoy(dia)">
+                  <div class="fw-bold" [class.text-danger]="isHoy(dia)" [class.text-dark]="!isHoy(dia)">{{ dia.diaNombre }}</div>
+                  <div class="text-muted small">{{ dia.fechaFormateada }}</div>
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (turno of turnos; track turno.id) {
+              <tr>
+                <td class="bg-light fw-semibold text-center text-secondary small py-3">
+                  <div class="text-dark fw-bold">{{ turno.id }}</div>
+                  <div class="text-muted" style="font-size: 0.75rem;">{{ turno.nombre }}</div>
+                </td>
+
+                @for (dia of semana.dias; track dia.fecha) {
+                  <td class="p-2 align-top calendar-slot-cell" style="min-width: 170px; height: 115px;">
+                    @if (getCitas(dia.fecha, turno.id).length > 0) {
+                      @for (c of getCitas(dia.fecha, turno.id); track c.id) {
+                        <div class="appointment-card border rounded-3 p-2 shadow-sm mb-1 bg-white cursor-pointer"
+                             role="button"
+                             tabindex="0"
+                             (click)="onCardClick(c, $event)"
+                             [title]="c.nombreCliente">
+                          
+                          <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge border"
+                                  [ngClass]="{
+                                    'border-success bg-success-subtle text-success-emphasis': c.estado === 'Confirmada',
+                                    'border-primary bg-primary-subtle text-primary-emphasis': c.estado === 'Finalizada',
+                                    'border-danger bg-danger-subtle text-danger-emphasis': c.estado === 'Cancelada',
+                                    'border-warning bg-warning-subtle text-warning-emphasis': c.estado === 'Pendiente'
+                                  }"
+                                  style="font-size: 0.68rem;">
+                              {{ c.estado === 'Confirmada' ? '🟢 Confirmada' : (c.estado === 'Finalizada' ? '🔵 Finalizada' : (c.estado === 'Cancelada' ? '🔴 Cancelada' : '🟡 Pendiente')) }}
+                            </span>
+                            @if (c.notas) {
+                              <span title="Tiene notas u observaciones" class="text-danger small">
+                                <i class="bi bi-sticky-fill"></i>
+                              </span>
+                            }
+                          </div>
+
+                          <div class="fw-bold text-truncate text-dark small" [title]="c.nombreCliente">
+                            {{ c.nombreCliente }}
+                          </div>
+                          <div class="text-muted text-truncate" style="font-size: 0.75rem;" [title]="c.servicio">
+                            {{ c.servicio }}
+                          </div>
+                          <div class="d-flex justify-content-between align-items-center mt-1" style="font-size: 0.75rem;">
+                            <span class="fw-semibold text-secondary">S/. {{ c.total ? c.total.toFixed(2) : '0.00' }}</span>
+                            @if (c.deposito && c.deposito > 0) {
+                              <span class="text-success fw-bold" title="Abonó">✓ S/. {{ c.deposito.toFixed(2) }}</span>
+                            }
+                          </div>
+                        </div>
+                      }
+
+                      @if (tieneSoloCanceladas(dia.fecha, turno.id)) {
+                        <div class="slot-freed-action mt-1 text-center">
+                          <button type="button" class="btn btn-sm btn-outline-success py-0 px-2 small w-100" style="font-size: 0.7rem;" (click)="onSlotClick(dia, turno.horas[0])">
+                            <i class="bi bi-plus-lg"></i> Turno libre
+                          </button>
+                        </div>
+                      }
+                    } @else {
+                      <div class="slot-empty d-flex align-items-center justify-content-center h-100 rounded-2 text-muted"
+                           role="button"
+                           title="Espacio libre. Clic para agendar cita en este turno"
+                           (click)="onSlotClick(dia, turno.horas[0])">
+                        <span class="small text-black-50 d-inline-flex align-items-center gap-1">
+                          <i class="bi bi-plus-lg"></i> Libre
+                        </span>
+                      </div>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="text-center py-5 bg-white">
+        <div class="spinner-border text-primary spinner-border-sm me-2"></div>
+        <span class="text-muted">Cargando agenda semanal...</span>
+      </div>
+    }
+  </div>
+</div>

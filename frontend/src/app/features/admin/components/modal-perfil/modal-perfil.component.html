@@ -1,0 +1,92 @@
+@if (isOpen) {
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);" (click)="closeModal()">
+        <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <form [formGroup]="perfilForm" (ngSubmit)="onSubmit()" novalidate>
+                    <div class="modal-header border-bottom py-3 px-4" style="background-color: var(--admin-bg);">
+                        <h5 class="modal-title fw-bold fs-6 text-dark">
+                            <i class="bi bi-person-gear text-primary me-2"></i> Mi Perfil de Administrador
+                        </h5>
+                        <button type="button" class="btn-close" (click)="closeModal()" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        @if (errorMessage()) {
+                            <div class="alert alert-danger py-2 px-3 small d-flex align-items-center mb-3">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                <span>{{ errorMessage() }}</span>
+                            </div>
+                        }
+
+                        @if (successMessage()) {
+                            <div class="alert alert-success py-2 px-3 small d-flex align-items-center mb-3">
+                                <i class="bi bi-check-circle-fill me-2"></i>
+                                <span>{{ successMessage() }}</span>
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <label for="perfilUsuario" class="form-label small fw-bold text-secondary">Usuario de Acceso *</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-person"></i></span>
+                                <input type="text" formControlName="nuevoUsuario" id="perfilUsuario" class="form-control" placeholder="admin" required />
+                            </div>
+                            <div class="form-text small">Identificador único con el que inicias sesión en el portal.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="perfilNombreCompleto" class="form-label small fw-bold text-secondary">Nombre Completo *</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-card-text"></i></span>
+                                <input type="text" formControlName="nombreCompleto" id="perfilNombreCompleto" class="form-control" placeholder="Ej. Naomi Yumbato" required />
+                            </div>
+                        </div>
+
+                        <hr class="my-3 text-muted">
+
+                        <div class="mb-3">
+                            <label for="perfilClaveActual" class="form-label small fw-bold text-secondary">Contraseña Actual</label>
+                            <div class="input-group">
+                                <input [type]="showCurrentPass() ? 'text' : 'password'" formControlName="passwordActual" id="perfilClaveActual" class="form-control" placeholder="••••••••" />
+                                <button type="button" class="btn btn-outline-secondary border-start-0 bg-white" (click)="showCurrentPass.set(!showCurrentPass())">
+                                    <i class="bi" [class.bi-eye]="!showCurrentPass()" [class.bi-eye-slash]="showCurrentPass()"></i>
+                                </button>
+                            </div>
+                            <div class="form-text small">Requerida si deseas cambiar tu contraseña.</div>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label for="perfilNuevaClave" class="form-label small fw-bold text-secondary">Nueva Contraseña</label>
+                                <div class="input-group">
+                                    <input [type]="showNewPass() ? 'text' : 'password'" formControlName="nuevoPassword" id="perfilNuevaClave" class="form-control" placeholder="••••••••" />
+                                    <button type="button" class="btn btn-outline-secondary border-start-0 bg-white" (click)="showNewPass.set(!showNewPass())">
+                                        <i class="bi" [class.bi-eye]="!showNewPass()" [class.bi-eye-slash]="showNewPass()"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perfilConfirmarClave" class="form-label small fw-bold text-secondary">Confirmar Contraseña</label>
+                                <div class="input-group">
+                                    <input [type]="showConfirmPass() ? 'text' : 'password'" formControlName="confirmarPassword" id="perfilConfirmarClave" class="form-control" placeholder="••••••••" />
+                                    <button type="button" class="btn btn-outline-secondary border-start-0 bg-white" (click)="showConfirmPass.set(!showConfirmPass())">
+                                        <i class="bi" [class.bi-eye]="!showConfirmPass()" [class.bi-eye-slash]="showConfirmPass()"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top py-3 px-4 bg-light d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-outline-secondary" (click)="closeModal()" [disabled]="isLoading()">Cancelar</button>
+                        <button type="submit" class="btn btn-koi" [disabled]="isLoading()">
+                            @if (isLoading()) {
+                                <span class="spinner-border spinner-border-sm me-1"></span> Guardando...
+                            } @else {
+                                <i class="bi bi-floppy me-1"></i> Guardar Cambios
+                            }
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,73 @@
+<!-- Botón flotante del chatbot -->
+<button class="chatbot-toggle-btn" id="chatbotToggle" (click)="toggleChat()" aria-label="Abrir cotizador">
+    <i class="bi bi-chat-heart-fill"></i>
+</button>
+
+<!-- Ventana flotante del chatbot -->
+<div class="chatbot-window" [class.open]="isOpen()" id="chatbotWindow">
+    <div class="chatbot-header">
+        <div class="d-flex align-items-center">
+            <img src="images/bot-avatar-koi.jpg" alt="Talita Kumi Asistente" class="chatbot-avatar" />
+            <div class="chatbot-title-box">
+                <div class="chatbot-name">Talita Kumi Bot</div>
+                <div class="chatbot-status">
+                    <span class="status-dot"></span> Cotizadora en línea
+                </div>
+            </div>
+        </div>
+        <button class="chatbot-close-btn" (click)="closeChat()" aria-label="Cerrar">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <div class="chatbot-messages" id="chatbotMessages">
+        @for (msg of historial(); track $index) {
+            @if (msg.tipo === 'bot') {
+                <div class="bot-msg">
+                    <div class="bot-bubble" [innerHTML]="msg.texto"></div>
+                </div>
+            } @else {
+                <div class="user-msg">
+                    <div class="user-bubble">{{ msg.texto }}</div>
+                </div>
+            }
+        }
+
+        @if (pasoActual() <= 4 && !isCalculando()) {
+            <div class="chatbot-options">
+                @for (opt of opcionesPasoActual(); track opt.value) {
+                    <button class="chatbot-btn-option" (click)="seleccionarOpcion(opt)">
+                        <span>{{ opt.label }}</span>
+                        <span class="badge-price">{{ opt.badge }}</span>
+                    </button>
+                }
+            </div>
+        }
+
+        @if (cotizacion()) {
+            <div class="cotizacion-card-result">
+                <div class="result-header">✨ Presupuesto Calculado</div>
+                <div class="result-service-name">{{ cotizacion()?.resumenServicio }}</div>
+                
+                <div class="result-total-box">
+                    <div>
+                        <small class="text-muted d-block">Total Estimado</small>
+                        <span class="result-total-price">{{ cotizacion()?.precioFormateado }}</span>
+                    </div>
+                    <div class="text-end">
+                        <small class="text-muted d-block">Duración aproximada</small>
+                        <span class="result-time"><i class="bi bi-clock me-1"></i>{{ cotizacion()?.duracionFormateada }}</span>
+                    </div>
+                </div>
+
+                <button class="btn-book-from-chat" (click)="agendarConPresupuesto()">
+                    <i class="bi bi-calendar2-check"></i> Agendar con este presupuesto
+                </button>
+
+                <button class="btn-restart-chat" (click)="reiniciarChat()">
+                    🔄 Recalcular otro diseño
+                </button>
+            </div>
+        }
+    </div>
+</div>

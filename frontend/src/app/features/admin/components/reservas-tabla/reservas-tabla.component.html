@@ -1,0 +1,193 @@
+<!-- SECCIÓN INFERIOR: TABLA OPERATIVA DE TODAS LAS RESERVAS -->
+<div class="card border-0 shadow-sm rounded-4 bg-white mb-5">
+  <div class="card-header bg-white border-bottom border-light-subtle py-3 px-4">
+    <div class="row align-items-center g-3">
+      <div class="col-md-5">
+        <h5 class="mb-0 fw-bold fs-6 text-dark d-flex align-items-center gap-2">
+          <i class="bi bi-table text-primary"></i> Gestión de Citas y Reservas
+        </h5>
+        <span class="text-muted small">Consulta observaciones y gestiona estados de cada cita</span>
+      </div>
+
+      <!-- BARRA DE FILTROS -->
+      <div class="col-md-7">
+        <div class="row g-2 justify-content-md-end">
+          <div class="col-auto">
+            <input
+              type="date"
+              [ngModel]="filtroFecha()"
+              (ngModelChange)="filtroFecha.set($event)"
+              class="form-control form-control-sm"
+              title="Filtrar por fecha específica"
+            />
+          </div>
+          <div class="col-auto">
+            <input
+              type="text"
+              [ngModel]="filtroTexto()"
+              (ngModelChange)="filtroTexto.set($event)"
+              placeholder="Buscar clienta o teléfono..."
+              class="form-control form-control-sm"
+              style="min-width: 180px;"
+            />
+          </div>
+          <div class="col-auto">
+            <select
+              [ngModel]="filtroEstado()"
+              (ngModelChange)="filtroEstado.set($event)"
+              class="form-select form-select-sm"
+            >
+              <option value="Todas">Todos los estados</option>
+              <option value="Pendiente">🟡 Pendiente de Abono</option>
+              <option value="Confirmada">🟢 Reserva Confirmada</option>
+              <option value="Finalizada">🔵 Servicio Finalizado</option>
+              <option value="Cancelada">🔴 Cita Cancelada</option>
+            </select>
+          </div>
+          <div class="col-auto">
+            <button
+              type="button"
+              class="btn btn-outline-danger btn-sm"
+              (click)="limpiarFiltros()"
+              title="Limpiar filtros"
+            >
+              <i class="bi bi-x-circle"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0" id="tablaReservas">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4 py-3" style="width: 140px;">Fecha y Turno</th>
+            <th style="min-width: 160px;">Clienta</th>
+            <th style="min-width: 180px;">Servicio & Montos</th>
+            <th style="min-width: 280px;">Notas / Observaciones</th>
+            <th style="min-width: 210px;" class="pe-4">Estado de la Cita</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (reservasFiltradas().length === 0) {
+            <tr>
+              <td colspan="5" class="text-center py-5 text-muted">
+                <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary opacity-50"></i>
+                No se encontraron citas con los filtros seleccionados.
+              </td>
+            </tr>
+          } @else {
+            @for (r of reservasFiltradas(); track r.id) {
+              <tr>
+                <!-- FECHA Y TURNO -->
+                <td class="ps-4">
+                  <div class="fw-bold text-dark d-inline-flex align-items-center gap-1">
+                    {{ r.fecha }} <i class="bi bi-calendar3 small text-muted"></i>
+                  </div>
+                  <div class="badge bg-light text-secondary border small mt-1">{{ r.franjaHoraria }} hrs</div>
+                </td>
+
+                <!-- CLIENTA & CONTACTO -->
+                <td>
+                  <div class="fw-bold text-dark">{{ r.nombreCliente }}</div>
+                  <div class="d-flex align-items-center gap-2 mt-1">
+                    <span class="text-muted small">{{ r.telefono }}</span>
+                    <a [href]="getWhatsAppLink(r)" target="_blank" class="badge bg-success text-white text-decoration-none px-2 py-1" title="Chatear en WhatsApp">
+                      <i class="bi bi-whatsapp"></i> Chat
+                    </a>
+                  </div>
+                </td>
+
+                <!-- SERVICIO Y PRECIO -->
+                <td>
+                  <div class="fw-semibold text-dark text-truncate" style="max-width: 220px;" [title]="r.servicio">
+                    {{ r.servicio }}
+                  </div>
+                  <div class="small text-muted mt-1 d-flex flex-wrap gap-2">
+                    <span>Precio: <strong>S/. {{ r.total ? r.total.toFixed(2) : '0.00' }}</strong></span>
+                    <span class="celda-abono" [ngClass]="(r.deposito && r.deposito > 0) ? 'text-success fw-bold' : 'text-muted'">
+                      Abono: S/. {{ r.deposito ? r.deposito.toFixed(2) : '0.00' }}
+                    </span>
+                  </div>
+                </td>
+
+                <!-- NOTAS / OBSERVACIONES -->
+                <td>
+                  <div class="d-flex align-items-center justify-content-between gap-2">
+                    <div class="small text-secondary text-truncate celda-nota-texto" style="max-width: 220px;" [title]="r.notas">
+                      @if (r.notas) {
+                        <i class="bi bi-sticky-fill text-warning me-1"></i><span class="texto-nota-display">{{ r.notas }}</span>
+                      } @else {
+                        <span class="text-muted fst-italic texto-nota-display">Sin observaciones</span>
+                      }
+                    </div>
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary btn-sm py-1 px-2 btn-abrir-nota text-nowrap"
+                      (click)="abrirModalNota(r)"
+                      title="Ver y editar observaciones en ventana emergente"
+                    >
+                      <i class="bi bi-journal-text me-1"></i>{{ r.notas ? 'Ver / Editar' : 'Agregar' }}
+                    </button>
+                  </div>
+                </td>
+
+                <!-- SELECTOR DIRECTO DE ESTADO -->
+                <td class="pe-4">
+                  <div class="d-flex align-items-center gap-2">
+                    <select
+                      class="form-select form-select-sm status-dropdown"
+                      [ngModel]="r.estado"
+                      (ngModelChange)="onCambioEstado(r, $event)"
+                    >
+                      <option value="Pendiente">🟡 Pendiente de Abono</option>
+                      <option value="Confirmada">🟢 Reserva Confirmada</option>
+                      <option value="Finalizada">🔵 Servicio Finalizado</option>
+                      <option value="Cancelada">🔴 Cita Cancelada</option>
+                    </select>
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PARA EDITAR NOTAS (MATCHING .NET MODAL 3) -->
+@if (notaModalReserva(); as res) {
+  <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);" aria-modal="true" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header border-bottom py-3 px-4" style="background-color: var(--admin-bg);">
+          <h5 class="modal-title fw-bold fs-6 text-dark">
+            <i class="bi bi-sticky-fill text-warning me-2"></i>Notas / Observaciones • {{ res.nombreCliente }}
+          </h5>
+          <button type="button" class="btn-close" (click)="cerrarModalNota()" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <textarea
+            class="form-control"
+            rows="6"
+            [ngModel]="notaTexto()"
+            (ngModelChange)="notaTexto.set($event)"
+            placeholder="Escribe aquí las observaciones o notas de la cita..."
+          ></textarea>
+        </div>
+        <div class="modal-footer border-top py-3 px-4 bg-light d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cerrarModalNota()">
+            Cancelar
+          </button>
+          <button type="button" class="btn btn-koi btn-sm px-3" (click)="guardarNota()">
+            <i class="bi bi-floppy me-1"></i> Guardar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
